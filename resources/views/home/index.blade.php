@@ -26,8 +26,20 @@
                 <option @selected(request('transmisi') === $t)>{{ $t }}</option>
             @endforeach
         </select>
+        {{-- [SOAL BONUS] Tambahan dropdown filter Bahan Bakar --}}
+        {{-- Kode awal: tidak ada <select name="bahan_bakar"> --}}
+        {{-- Fungsi: menampilkan pilihan dari Car::BAHAN_BAKAR dan menjaga opsi terpilih dengan @selected --}}
+        <select name="bahan_bakar" class="form-select w-auto">
+            <option value="">Semua bahan bakar</option>
+            @foreach (\App\Models\Car::BAHAN_BAKAR as $f)
+                <option value="{{ $f }}" @selected(request('bahan_bakar') === $f)>{{ $f }}</option>
+            @endforeach
+        </select>
         <button class="btn btn-primary"><i class="bi bi-search"></i> Cari</button>
-        @if (request()->hasAny(['q', 'merek', 'transmisi']))
+        {{-- [SOAL BONUS] Menambahkan 'bahan_bakar' agar tombol Reset ikut muncul --}}
+        {{-- Kode awal: @if (request()->hasAny(['q', 'merek', 'transmisi'])) --}}
+        {{-- Fungsi: menampilkan tombol Reset jika salah satu filter termasuk bahan_bakar sedang aktif --}}
+        @if (request()->hasAny(['q', 'merek', 'transmisi', 'bahan_bakar']))
             <a href="{{ route('home') }}" class="btn btn-outline-secondary">Reset</a>
         @endif
     </form>
@@ -35,7 +47,10 @@
 
 <div class="row g-4">
     @forelse ($cars as $car)
-        <div class="col-sm-6 col-lg-3">
+        {{-- [SOAL 4] Ubah col-lg-3 (4 kartu/baris) menjadi col-lg-4 (3 kartu/baris di desktop) --}}
+        {{-- Kode awal: <div class="col-sm-6 col-lg-3"> --}}
+        {{-- Fungsi: membagi 12 kolom Bootstrap menjadi 3 kartu per baris (12/4 = 3) di layar laptop/desktop --}}
+        <div class="col-sm-6 col-lg-4">
             <div class="card h-100 shadow-sm border-0">
                 <a href="{{ route('cars.show', $car) }}">
                     <img src="{{ $car->photo_url }}" class="card-img-top" alt="{{ $car->nama_lengkap }}" loading="lazy">
@@ -62,4 +77,9 @@
         </div>
     @endforelse
 </div>
+
+{{-- [SOAL 4] Tambahkan navigasi pagination di bawah katalog --}}
+{{-- Kode awal: tidak ada {{ $cars->links() }} --}}
+{{-- Fungsi: merender tombol halaman (Previous, 1, 2, Next) bergaya Bootstrap 5 --}}
+<div class="mt-4">{{ $cars->links() }}</div>
 @endsection

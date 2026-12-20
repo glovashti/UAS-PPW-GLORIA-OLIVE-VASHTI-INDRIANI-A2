@@ -3,6 +3,11 @@
 @section('title', 'Merek Mobil')
 
 @section('content')
+{{-- [SOAL 5] Tambahkan @include('partials.flash') agar pesan hijau tampil di halaman ini --}}
+{{-- Kode awal: tidak ada @include('partials.flash') --}}
+{{-- Fungsi: merender alert hijau/merah dari session flash yang dikirim BrandController --}}
+@include('partials.flash')
+
 <div class="d-flex justify-content-between align-items-center mb-3">
     <h3 class="mb-0">Merek Mobil</h3>
     <a href="{{ route('admin.brands.create') }}" class="btn btn-primary"><i class="bi bi-plus"></i> Tambah Merek</a>

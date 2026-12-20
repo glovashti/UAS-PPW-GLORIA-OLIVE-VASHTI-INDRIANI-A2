@@ -26,6 +26,20 @@
             </a>
         </div>
     @endforeach
+    {{-- [SOAL 3] Tambahan card ke-5: Total Nilai Mobil Tersedia (format Rupiah) --}}
+    {{-- Kode awal: hanya 4 card (berakhir tepat di @endforeach) --}}
+    {{-- Fungsi: menampilkan total harga mobil tersedia memakai helper rupiah() dengan gaya card yang sama --}}
+    <div class="col-12">
+        <a href="{{ route('admin.cars.index', ['status' => 'tersedia']) }}" class="card border-0 shadow-sm text-decoration-none h-100">
+            <div class="card-body d-flex align-items-center gap-3">
+                <i class="bi bi-cash-stack fs-2 text-success"></i>
+                <div>
+                    <div class="fs-4 fw-semibold text-body">{{ rupiah($statistik['nilai_tersedia']) }}</div>
+                    <div class="small text-muted">Total Nilai Mobil Tersedia</div>
+                </div>
+            </div>
+        </a>
+    </div>
 </div>
 
 <div class="row g-4">

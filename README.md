@@ -32,17 +32,6 @@ mengunggah hasilnya ke repo GitHub privat Anda, lalu men-deploy aplikasinya ke h
 7. [Pengumpulan & Penilaian](#7-pengumpulan--penilaian)
 8. [Setelah UAS Selesai](#8-setelah-uas-selesai)
 
----
-
-## 1. Aturan
-
-- Waktu pengerjaan **2 jam**. Jika di awal ada kendala teknis (internet, instalasi, dan
-  sejenisnya), waktu dapat diperpanjang **hingga maksimal 3 jam**.
-- Dikerjakan **individu** dan bersifat **tertutup**: dilarang membuka modul, catatan,
-  dokumentasi, AI, atau mencari jawaban di internet. Internet hanya untuk GitHub, situs acuan,
-  dan hosting.
-- Repo **wajib privat**.
-- Yang dinilai sebagai kode adalah **isi repo GitHub**. Hosting hanya menjadi bukti deploy.
 
 ---
 

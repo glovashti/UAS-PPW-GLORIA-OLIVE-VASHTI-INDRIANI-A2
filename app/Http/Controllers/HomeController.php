@@ -17,9 +17,17 @@ class HomeController extends Controller
             ->cari($request->q)
             ->when($request->merek, fn ($q, $slug) => $q->whereHas('brand', fn ($b) => $b->where('slug', $slug)))
             ->when($request->transmisi, fn ($q, $t) => $q->where('transmission', $t))
+            // [SOAL BONUS] Tambahan filter berdasarkan bahan bakar (Bensin/Diesel/Hybrid/Listrik)
+            // Kode awal: tidak ada filter bahan_bakar
+            // Fungsi: menambahkan kondisi WHERE fuel = ? hanya jika user memilih opsi bahan bakar
+            ->when($request->bahan_bakar, fn ($q, $f) => $q->where('fuel', $f))
             ->orderByRaw("CASE WHEN status = 'tersedia' THEN 0 ELSE 1 END")
             ->latest()
-            ->paginate(9);
+            // [SOAL 4] Ubah menjadi 6 mobil per halaman + bawa query string filter saat pindah halaman
+            // Kode awal: ->paginate(9);
+            // Fungsi: membatasi 6 data/halaman dan menjaga filter/pencarian di URL tetap terbawa saat pindah halaman
+            ->paginate(6)
+            ->withQueryString();
 
         $brands = Brand::orderBy('name')->get();
 

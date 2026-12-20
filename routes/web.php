@@ -19,7 +19,8 @@ use Illuminate\Support\Facades\Route;
 Route::get('/', [HomeController::class, 'index'])->name('home');
 Route::get('/galeri', [HomeController::class, 'galeri'])->name('galeri');
 Route::get('/mobil/{car}', [HomeController::class, 'show'])->name('cars.show'); // {car} = slug (BAB 12)
-Route::get('/admin/orders/export', [Admin\OrderController::class, 'export'])->name('admin.orders.export');
+// [SOAL 2B] Route export DIPINDAHKAN ke dalam grup middleware ['auth', 'isAdmin'] di bawah
+// Kode awal (di area guest, tanpa login): Route::get('/admin/orders/export', [Admin\OrderController::class, 'export'])->name('admin.orders.export');
 
 // Halaman login & daftar hanya untuk yang belum login
 Route::middleware('guest')->group(function () {
@@ -47,7 +48,10 @@ Route::middleware(['auth', 'isBuyer'])->prefix('saya')->name('buyer.')->group(fu
 
 // ===== 3. Sisi ADMIN =====
 Route::middleware(['auth', 'isAdmin'])->prefix('admin')->name('admin.')->group(function () {
-    Route::get('/', [Admin\DashboardController::class, 'index'])->name('dasboard');
+    // [SOAL 2A] Perbaikan typo nama route: 'dasboard' -> 'dashboard' (nama lengkap: admin.dashboard)
+    // Kode awal: Route::get('/', [Admin\DashboardController::class, 'index'])->name('dasboard');
+    // Fungsi: mendaftarkan nama route 'admin.dashboard' agar pemanggilan route('admin.dashboard') tidak error
+    Route::get('/', [Admin\DashboardController::class, 'index'])->name('dashboard');
 
     Route::resource('brands', Admin\BrandController::class)->except('show');
 
@@ -59,6 +63,9 @@ Route::middleware(['auth', 'isAdmin'])->prefix('admin')->name('admin.')->group(f
     Route::resource('cars', Admin\CarController::class)->except('show');
 
     Route::get('orders', [Admin\OrderController::class, 'index'])->name('orders.index');
+    // [SOAL 2B] Pindahan dari area guest ke sini agar hanya bisa diakses admin
+    // Fungsi: melindungi export Excel dengan middleware auth (guest -> /login) & isAdmin (buyer -> beranda + error)
+    Route::get('orders/export', [Admin\OrderController::class, 'export'])->name('orders.export');
     Route::put('orders/{order}', [Admin\OrderController::class, 'update'])->name('orders.update');
     Route::get('orders/{order}/ktp', [Admin\OrderController::class, 'document'])->name('orders.document');
 
